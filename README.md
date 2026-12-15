@@ -1,1 +1,150 @@
-# MegaCooking
+# Mega Cooking
+
+A plugin for Claude Code and Codex that turns a big task into a multi-agent run. The main agent becomes an orchestrator: it sends sub-agents to explore competing approaches, has other sub-agents attack them, has independent judges pick, builds the winner in parallel, and has the result checked by agents that did not build it.
+
+## Why it is built this way
+
+Asking an agent to "use lots of sub-agents and make it amazing" does not work. Ten agents with the same brief return the same average answer ten times. The plugin relies on three mechanisms instead:
+
+- **Forced difference.** Every exploring agent gets a different lens (for code: data model first, smallest interface, failure first, and so on). One always does the obvious answer well, as a control. One always challenges the task's framing.
+- **Independent attack.** Critics and judges never review their own work, and each critic has one angle. One critic on every run looks only for generic content and filler.
+- **Evidence before the claim.** Verifiers check the real artifact: they run the tests, open the sources, render the page.
+
+Sub-agents receive domain context through playbook skills, so a coding agent gets coding standards and a writing agent gets writing standards.
+
+## Install
+
+### Claude Code
+
+```
+/plugin install mega-cooking --marketplace DamienReichhart/mega-cooking
+```
+
+On versions before 2.1.275, use two steps:
+
+```
+/plugin marketplace add DamienReichhart/mega-cooking
+/plugin install mega-cooking@mega-cooking
+```
+
+### Codex
+
+```
+codex plugin marketplace add DamienReichhart/mega-cooking
+```
+
+Then start `codex`, open `/plugins`, install **Mega Cooking**, and start a new session.
+
+Codex plugins cannot ship custom agents. The skill works without them by pasting each role's instructions into the brief. To install the role agents as real Codex agents, clone this repository and run:
+
+```
+scripts/install-codex-agents.sh            # for your user, into ~/.codex/agents
+scripts/install-codex-agents.sh --project  # for the current project, into .codex/agents
+```
+
+Large runs send many agents at once. If Codex queues them, raise the cap in `~/.codex/config.toml`:
+
+```toml
+[agents]
+max_concurrent_threads_per_session = 12
+```
+
+## Use
+
+Explicitly:
+
+```
+/mega-cooking Build a CLI that turns a folder of Markdown notes into a searchable static site
+/mega-cooking --tier xl Write the launch essay for our open-source database
+```
+
+In Codex, write `$mega-cooking` followed by the task.
+
+The agent also loads the skill on its own when you hand it a large, open-ended or high-stakes task, or ask for the best possible result. It does not trigger on quick questions or small edits.
+
+### Tiers
+
+The orchestrator sizes the run to the task. Force a size with `--tier`.
+
+| Tier | Agents | Fits |
+| --- | --- | --- |
+| `s` | about 6 | an hour or two of work: one component, a short article, a name |
+| `m` | about 14 | a day of work: a feature, a long document, a landing page (default) |
+| `l` | about 28 | several days: a small app, a research report, a full strategy |
+| `xl` | about 45 | maximum effort on work whose quality matters a great deal |
+
+A run costs roughly 10 to 30 times the tokens of a normal answer and takes much longer. Use it where that buys something.
+
+## The pipeline
+
+| Step | Who | What happens |
+| --- | --- | --- |
+| 0. Gate | orchestrator | Decides whether the task is worth a run. |
+| 1. Frame | orchestrator | Writes the goal, the success criteria, the obvious answer to beat, the constraints, the domains and the tier. |
+| 2. Scout | scouts | Gather code, sources, conventions and constraints into a context pack. |
+| 3. Diverge | divergers | One committed proposal each, through different lenses, without seeing each other. |
+| 4. Attack | critics | One angle each; report the most serious problems they can substantiate. |
+| 5. Judge | judges | Score against the rubric, pick a winner, name ideas to graft from the losers. |
+| 6. Build | builders | Build non-overlapping units in parallel; the orchestrator integrates. |
+| 7. Verify | verifiers | Check the real artifact; fixes are re-verified. |
+| 8. Deliver | orchestrator | The result, why it won, what was verified, and what was not. |
+
+## What is in the plugin
+
+| Skill | Purpose |
+| --- | --- |
+| `mega-cooking` | The orchestrator: pipeline, tiers, brief templates, role prompts. |
+| `cooking-code` | Software playbook. |
+| `cooking-writing` | Prose, documentation, copy, fiction and naming playbook. |
+| `cooking-design` | Interface, brand and layout playbook. |
+| `cooking-research` | Investigation and due-diligence playbook. |
+| `cooking-strategy` | Product, business and planning playbook. |
+| `cooking-data` | Analysis, statistics and modelling playbook. |
+
+Each playbook has the same parts: what exceptional looks like, where average output comes from, lenses for divergers, angles for critics, a rubric for judges, guidance for builders, and a verification list.
+
+Role agents: `mc-scout`, `mc-diverger`, `mc-critic`, `mc-judge`, `mc-builder`, `mc-verifier`. Scouts, critics and judges cannot edit files. No role agent can spawn further agents, which keeps a run from growing without limit.
+
+## Repository layout
+
+```
+.claude-plugin/marketplace.json     Claude Code marketplace
+.agents/plugins/marketplace.json    Codex marketplace
+plugins/mega-cooking/
+  .claude-plugin/plugin.json        Claude Code manifest
+  plugin.json                       portable manifest read by Codex
+  .codex-plugin/plugin.json         manifest for older Codex versions
+  skills/                           the orchestrator and six playbooks
+  agents/                           Claude Code role agents (generated)
+  codex-agents/                     Codex role agents (generated)
+roles/                              source of the role prompts
+scripts/                            generator, validator, Codex agent installer
+```
+
+## Develop
+
+The role prompts in `roles/` are the single source for the Claude Code agents, the Codex agents and the fallback reference. After editing one:
+
+```
+python3 scripts/build_agents.py
+python3 scripts/validate.py
+claude plugin validate ./plugins/mega-cooking
+```
+
+To try local changes in Claude Code without installing:
+
+```
+claude --plugin-dir ./plugins/mega-cooking
+```
+
+When releasing, set the same `version` in the three manifests under `plugins/mega-cooking/`; the validator fails if they differ.
+
+## Limits
+
+- More agents means more cost and time. The gate and the tiers exist to keep that proportionate, and they depend on the orchestrator's judgment.
+- Sub-agents can report success they did not achieve. The verify step reduces this and does not remove it. Read the "not verified" part of the final report.
+- The Codex integration follows the public Codex plugin, skill and sub-agent documentation and has been checked for structure only. It has not been run end to end in Codex.
+
+## License
+
+MIT
