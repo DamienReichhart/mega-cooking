@@ -116,9 +116,7 @@ Role agents: `mc-scout`, `mc-diverger`, `mc-critic`, `mc-judge`, `mc-builder`, `
 .claude-plugin/marketplace.json     Claude Code marketplace
 .agents/plugins/marketplace.json    Codex marketplace
 plugins/mega-cooking/
-  .claude-plugin/plugin.json        Claude Code manifest
-  plugin.json                       portable manifest read by Codex
-  .codex-plugin/plugin.json         manifest for older Codex versions
+  .claude-plugin/plugin.json        the manifest, read by both Claude Code and Codex
   skills/                           the orchestrator and six playbooks
   agents/                           Claude Code role agents (generated)
   codex-agents/                     Codex role agents (generated)
@@ -142,7 +140,7 @@ To try local changes in Claude Code without installing:
 claude --plugin-dir ./plugins/mega-cooking
 ```
 
-When releasing, set the same `version` in the three manifests under `plugins/mega-cooking/`; the validator fails if they differ.
+When releasing, bump `version` in `plugins/mega-cooking/.claude-plugin/plugin.json`. It is the only manifest; Codex reads it too.
 
 ## Limits
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the repository is a consistent Claude Code + Codex plugin.
 
-Checks: manifests parse and agree on name and version, both marketplaces point
+Checks: the single manifest parses, both marketplaces point
 at an existing plugin directory, every skill has valid frontmatter, relative
 links inside skills resolve, every skill named in the orchestrator exists, and
 the generated agent files match their sources.
@@ -44,15 +44,14 @@ def frontmatter(path):
 
 
 # Manifests
-manifests = {
-    "claude": load_json(PLUGIN / ".claude-plugin" / "plugin.json"),
-    "portable": load_json(PLUGIN / "plugin.json"),
-    "codex-legacy": load_json(PLUGIN / ".codex-plugin" / "plugin.json"),
-}
+# One manifest serves both tools: Codex installs from the Claude Code manifest.
+manifests = {"claude": load_json(PLUGIN / ".claude-plugin" / "plugin.json")}
 for field in ("name", "version", "description"):
-    values = {k: m.get(field) for k, m in manifests.items()}
-    if len(set(values.values())) != 1 or None in values.values():
-        err(f"manifests disagree on '{field}': {values}")
+    if not manifests["claude"].get(field):
+        err(f"plugin.json: missing '{field}'")
+for stray in ("plugin.json", ".codex-plugin"):
+    if (PLUGIN / stray).exists():
+        err(f"{stray}: duplicate manifest; keep only .claude-plugin/plugin.json")
 
 # Marketplaces
 claude_market = load_json(ROOT / ".claude-plugin" / "marketplace.json")
