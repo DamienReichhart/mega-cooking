@@ -76,7 +76,7 @@ The orchestrator sizes the run to the task. Force a size with `--tier`.
 | `l` | about 28 | several days: a small app, a research report, a full strategy |
 | `xl` | about 45 | maximum effort on work whose quality matters a great deal |
 
-A run costs roughly 10 to 30 times the tokens of a normal answer and takes much longer. Use it where that buys something.
+A run costs roughly 10 to 30 times the tokens of a normal answer and takes much longer. Use it where that buys something. As a reference point, a tier `s` test in Claude Code (a four-line poem, seven agents) cost about $4.
 
 ## The pipeline
 
