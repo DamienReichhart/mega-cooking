@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mega Cooking"
+  short_description: "Run a fleet of sub-agents on a big task"
+  default_prompt: "$mega-cooking "
+policy:
+  allow_implicit_invocation: true
