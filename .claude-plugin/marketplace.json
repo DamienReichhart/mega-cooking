@@ -1,0 +1,13 @@
+{
+  "name": "mega-cooking",
+  "description": "Multi-agent orchestration that turns big tasks into exceptional, original work.",
+  "owner": { "name": "Damien Reichhart" },
+  "plugins": [
+    {
+      "name": "mega-cooking",
+      "source": "./plugins/mega-cooking",
+      "description": "Dispatches big tasks to a fleet of sub-agents: competing approaches, adversarial critique, independent judging, parallel build, verification.",
+      "category": "productivity"
+    }
+  ]
+}

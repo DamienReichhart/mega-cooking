@@ -1,0 +1,11 @@
+{
+  "name": "mega-cooking",
+  "displayName": "Mega Cooking",
+  "version": "0.1.0",
+  "description": "Dispatches big tasks to a fleet of sub-agents: competing approaches, adversarial critique, independent judging, parallel build, verification.",
+  "author": { "name": "Damien Reichhart", "url": "https://github.com/DamienReichhart" },
+  "homepage": "https://github.com/DamienReichhart/mega-cooking",
+  "repository": "https://github.com/DamienReichhart/mega-cooking",
+  "license": "MIT",
+  "keywords": ["multi-agent", "orchestration", "subagents", "quality", "creativity"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "mega-cooking",
+  "interface": { "displayName": "Mega Cooking" },
+  "plugins": [
+    {
+      "name": "mega-cooking",
+      "source": { "source": "local", "path": "./plugins/mega-cooking" },
+      "policy": { "installation": "AVAILABLE" },
+      "category": "Productivity"
+    }
+  ]
+}
