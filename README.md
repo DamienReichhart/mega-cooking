@@ -80,6 +80,24 @@ The orchestrator sizes the run to the task. Force a size with `--tier`.
 
 A run costs roughly 10 to 30 times the tokens of a normal answer and takes much longer. Use it where that buys something. As a reference point, a tier `s` test in Claude Code (a four-line poem, seven agents) cost about $4.
 
+## Benchmarks
+
+Five tasks, each done once by Claude Code alone and once with mega-cooking at tier S. Code and data were scored by hidden checks; writing, strategy and design by three blind judges each.
+
+| Task | Claude Code alone | With mega-cooking (tier S) |
+| --- | --- | --- |
+| Code (102 hidden checks) | 102 passed, $0.80 | 102 passed, $5.97 |
+| Data (3 hidden checks) | 3 passed, $0.62 | 3 passed, $3.59 |
+| Writing (3 blind judges) | 0 votes, quality 4.00 / 5, $0.53 | 3 votes, quality 5.00 / 5, $2.57 |
+| Strategy (3 blind judges) | 0 votes, quality 4.00 / 5, $0.73 | 3 votes, quality 4.50 / 5, $5.02 |
+| Design (3 blind judges) | 0 votes, quality 4.17 / 5, $2.26 | 3 votes, quality 4.67 / 5, cost not recorded |
+
+- On tasks with one right answer, the plugin tied and cost 6 to 7 times more.
+- On open-ended tasks, judges preferred the plugin's output in all nine votes, by 0.5 to 1.0 points out of five.
+- The plugin cost 6.4 times more where both costs were recorded, and took 57 minutes against 8.6 in total.
+
+This is one run per task, judged by the same model that produced the work, so treat it as a first indication. Method, limits and how to reproduce: [docs/benchmarks.md](docs/benchmarks.md).
+
 ## The pipeline
 
 | Step | Who | What happens |
@@ -122,6 +140,8 @@ plugins/mega-cooking/
   codex-agents/                     Codex role agents (generated)
 roles/                              source of the role prompts
 scripts/                            generator, validator, Codex agent installer
+benchmarks/                         benchmark harness, tasks and raw results
+docs/benchmarks.md                  benchmark method and results
 ```
 
 ## Develop
@@ -144,6 +164,8 @@ When releasing, bump `version` in `plugins/mega-cooking/.claude-plugin/plugin.js
 
 ## Limits
 
+- In the benchmark the plugin gave no gain on well-specified code and data tasks. Use it for open-ended work.
+- In non-interactive mode (`claude -p`), a session can exit before its last background sub-agent reports, which skips verification. This happened once in the benchmark.
 - More agents means more cost and time. The gate and the tiers exist to keep that proportionate, and they depend on the orchestrator's judgment.
 - Sub-agents can report success they did not achieve. The verify step reduces this and does not remove it. Read the "not verified" part of the final report.
 - In Codex, adding the marketplace and installing the plugin are tested (Codex CLI 0.177.4). A full run of the pipeline in Codex has not been tested; the skill text follows the public Codex skill and sub-agent documentation.
