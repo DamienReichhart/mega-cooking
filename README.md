@@ -80,6 +80,18 @@ The orchestrator sizes the run to the task. Force a size with `--tier`.
 
 A run costs roughly 10 to 30 times the tokens of a normal answer and takes much longer. Use it where that buys something. As a reference point, a tier `s` test in Claude Code (a four-line poem, seven agents) cost about $4.
 
+## Recommended companions
+
+A mega-cooking run spends many tokens and many shell calls. The author recommends using it together with three tools that cut that cost. They are separate projects and are not installed by this plugin.
+
+| Tool | What it does | Why it helps here |
+| --- | --- | --- |
+| [RTK (Rust Token Killer)](https://github.com/rtk-ai/rtk) | A command-line proxy that condenses shell output before the agent reads it. | Every sub-agent that runs tests, builds or searches reads less noise. |
+| [fastsh](https://github.com/QwinkleTee/fastsh) | A persistent shell for AI agents on Windows, run as an MCP server in place of PowerShell. | Removes shell start-up time from each of the many commands a run issues. Windows only. |
+| [caveman](https://github.com/JuliusBrussee/caveman) | A skill that makes the agent reply in very short prose. | Shortens the status updates and reports that pile up across a run. |
+
+The savings each project advertises are its own figures. None of the three was part of the benchmark below.
+
 ## Benchmarks
 
 Five tasks, each done once by Claude Code alone and once with mega-cooking at tier S. Code and data were scored by hidden checks; writing, strategy and design by three blind judges each.
