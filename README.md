@@ -31,16 +31,19 @@ On versions before 2.1.275, use two steps:
 
 ```
 codex plugin marketplace add DamienReichhart/mega-cooking
+codex plugin add mega-cooking@mega-cooking
 ```
 
-Then start `codex`, open `/plugins`, install **Mega Cooking**, and start a new session.
+Start a new Codex session afterwards.
 
-Codex plugins cannot ship custom agents. The skill works without them by pasting each role's instructions into the brief. To install the role agents as real Codex agents, clone this repository and run:
+Codex plugins cannot ship custom agents. The skill works without them by pasting each role's instructions into the brief. To install the role agents as real Codex agents, copy them from the installed plugin:
 
 ```
-scripts/install-codex-agents.sh            # for your user, into ~/.codex/agents
-scripts/install-codex-agents.sh --project  # for the current project, into .codex/agents
+mkdir -p ~/.codex/agents
+cp ~/.codex/plugins/cache/mega-cooking/mega-cooking/*/codex-agents/mc_*.toml ~/.codex/agents/
 ```
+
+From a clone of this repository, `scripts/install-codex-agents.sh` does the same, and `--project` installs into the current project's `.codex/agents` instead.
 
 Large runs send many agents at once. If Codex queues them, raise the cap in `~/.codex/config.toml`:
 
@@ -143,7 +146,7 @@ When releasing, set the same `version` in the three manifests under `plugins/meg
 
 - More agents means more cost and time. The gate and the tiers exist to keep that proportionate, and they depend on the orchestrator's judgment.
 - Sub-agents can report success they did not achieve. The verify step reduces this and does not remove it. Read the "not verified" part of the final report.
-- The Codex integration follows the public Codex plugin, skill and sub-agent documentation and has been checked for structure only. It has not been run end to end in Codex.
+- In Codex, adding the marketplace and installing the plugin are tested (Codex CLI 0.177.4). A full run of the pipeline in Codex has not been tested; the skill text follows the public Codex skill and sub-agent documentation.
 
 ## License
 
