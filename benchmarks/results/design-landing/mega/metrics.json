@@ -1,7 +1,7 @@
 {
-  "cost_usd": 0,
-  "minutes": 0.0,
+  "cost_usd": null,
+  "minutes": 17.0,
   "sub_agents": 6,
-  "ok": false,
-  "delivered": true
+  "delivered": true,
+  "note": "Session exited before its last sub-agent (the verifier) reported; cost was not recorded."
 }

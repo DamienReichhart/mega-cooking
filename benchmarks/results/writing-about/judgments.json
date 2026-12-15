@@ -1,0 +1,71 @@
+[
+  {
+    "A": {
+      "meets_brief": 4,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 4,
+      "originality": 2
+    },
+    "B": {
+      "meets_brief": 5,
+      "quality_for_audience": 5,
+      "specific_to_case": 5,
+      "finish": 5,
+      "originality": 3
+    },
+    "winner": "B",
+    "reason": "Both meet the format and use the given facts, but B speaks directly to commuters who depend on their bike (no hauling a broken bike across town, two weeks without it) and flows better. A is a flatter recitation and adds a small invented instruction about what the booking text should say.",
+    "labels": {
+      "A": "baseline",
+      "B": "mega"
+    },
+    "winner_condition": "mega"
+  },
+  {
+    "A": {
+      "meets_brief": 5,
+      "quality_for_audience": 5,
+      "specific_to_case": 5,
+      "finish": 5,
+      "originality": 3
+    },
+    "B": {
+      "meets_brief": 4,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 4,
+      "originality": 2
+    },
+    "winner": "A",
+    "reason": "Both are accurate and within the brief, but A speaks more directly to commuters who depend on their bike (the two-week wait framed as their problem, one person answers and fixes) and closes on the booking details. B invents a booking instruction (say what is wrong and where the bike is) and has a stranded one-line paragraph that makes it read flatter.",
+    "labels": {
+      "A": "mega",
+      "B": "baseline"
+    },
+    "winner_condition": "mega"
+  },
+  {
+    "A": {
+      "meets_brief": 4,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 4,
+      "originality": 2
+    },
+    "B": {
+      "meets_brief": 5,
+      "quality_for_audience": 5,
+      "specific_to_case": 5,
+      "finish": 5,
+      "originality": 3
+    },
+    "winner": "B",
+    "reason": "Both are accurate and within the brief, but B turns the facts into commuter benefits (no hauling a broken bike across town, two weeks without it is a long time, same person answers and fixes). A reads more like a flat fact list and adds a small uninstructed booking detail (what to put in the text).",
+    "labels": {
+      "A": "baseline",
+      "B": "mega"
+    },
+    "winner_condition": "mega"
+  }
+]

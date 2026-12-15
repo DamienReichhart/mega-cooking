@@ -1,0 +1,71 @@
+[
+  {
+    "A": {
+      "meets_brief": 5,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 5,
+      "originality": 4
+    },
+    "B": {
+      "meets_brief": 4,
+      "quality_for_audience": 5,
+      "specific_to_case": 5,
+      "finish": 4,
+      "originality": 5
+    },
+    "winner": "B",
+    "reason": "B teaches paddlers to read the dial with numbered callouts and a worked tidal-gate example set against the equivalent almanac table, which makes it more persuasive and case-specific for this audience; its example figures are clearly labelled as invented. A is more polished and feature-complete as a conventional landing page, but its dial explanation is shallower and more generic.",
+    "labels": {
+      "A": "baseline",
+      "B": "mega"
+    },
+    "winner_condition": "mega"
+  },
+  {
+    "A": {
+      "meets_brief": 5,
+      "quality_for_audience": 5,
+      "specific_to_case": 5,
+      "finish": 4,
+      "originality": 4
+    },
+    "B": {
+      "meets_brief": 4,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 4,
+      "originality": 3
+    },
+    "winner": "A",
+    "reason": "A teaches the dial with a numbered legend and a worked tidal-gate example that speaks directly to kayakers and sailors, and it clearly labels its example figures as invented; B is polished and well structured but more conventional, with small dial labels and decorative thumbnails that are hard to read and a few mildly embellished details (the phone mock UI and the download steps).",
+    "labels": {
+      "A": "mega",
+      "B": "baseline"
+    },
+    "winner_condition": "mega"
+  },
+  {
+    "A": {
+      "meets_brief": 5,
+      "quality_for_audience": 5,
+      "specific_to_case": 5,
+      "finish": 4,
+      "originality": 4
+    },
+    "B": {
+      "meets_brief": 4,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 4,
+      "originality": 3
+    },
+    "winner": "A",
+    "reason": "A teaches the dial with a numbered legend and a worked tidal-gate example whose figures match the drawing, and clearly labels all of it as invented illustration, which speaks directly to how kayakers and sailors would judge the app. B is polished and well structured, but it is a more conventional landing page with a harder-to-read dial, tiny thumbnails, and looser copy such as a three-step flow that goes slightly beyond the stated facts.",
+    "labels": {
+      "A": "mega",
+      "B": "baseline"
+    },
+    "winner_condition": "mega"
+  }
+]

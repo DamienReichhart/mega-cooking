@@ -1,0 +1,71 @@
+[
+  {
+    "A": {
+      "meets_brief": 4,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 4,
+      "originality": 2
+    },
+    "B": {
+      "meets_brief": 5,
+      "quality_for_audience": 4,
+      "specific_to_case": 5,
+      "finish": 4,
+      "originality": 4
+    },
+    "winner": "B",
+    "reason": "Both recommend A with correct arithmetic and stay under 400 words, but B adds a 12-month cohort view, a pessimistic case, the 116-vs-120 annual comparison and the point that C rests on 34 replies, and its 60-day plan has thresholds tied to reversible actions. A is easier to read but shallower, and leaves a few assumptions unlabelled, such as calling 15 EUR 'the market's lowest price'.",
+    "labels": {
+      "A": "baseline",
+      "B": "mega"
+    },
+    "winner_condition": "mega"
+  },
+  {
+    "A": {
+      "meets_brief": 5,
+      "quality_for_audience": 4,
+      "specific_to_case": 5,
+      "finish": 4,
+      "originality": 4
+    },
+    "B": {
+      "meets_brief": 4,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 4,
+      "originality": 2
+    },
+    "winner": "A",
+    "reason": "Both recommend A within the word limit with correct arithmetic, but A goes further: 12-month and pessimistic-case figures that check out, the point that the notice period is a reversible test, and 60-day thresholds each tied to an action. B is easier to read but shallower, and leaves a couple of claims unlabelled as assumptions (repricing needs almost no engineering; 15 EUR is 'the market's lowest price').",
+    "labels": {
+      "A": "mega",
+      "B": "baseline"
+    },
+    "winner_condition": "mega"
+  },
+  {
+    "A": {
+      "meets_brief": 4,
+      "quality_for_audience": 4,
+      "specific_to_case": 4,
+      "finish": 4,
+      "originality": 2
+    },
+    "B": {
+      "meets_brief": 5,
+      "quality_for_audience": 4,
+      "specific_to_case": 5,
+      "finish": 4,
+      "originality": 4
+    },
+    "winner": "B",
+    "reason": "Both recommend A within the word limit with correct arithmetic, but B goes further: 12-month and pessimistic cases, the 116 vs 120 annual-plan comparison, the 34-reply caveat on the team plan, and 60-day thresholds each tied to a reversible action. A is easier to read but shallower, compares best cases only, and its measures are less actionable.",
+    "labels": {
+      "A": "baseline",
+      "B": "mega"
+    },
+    "winner_condition": "mega"
+  }
+]
