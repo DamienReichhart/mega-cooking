@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -47,9 +48,13 @@ def claude(prompt, cwd, tools, plugin=False, timeout=2400):
     cmd = ["claude", "-p", "--allowedTools", tools, "--output-format", "stream-json", "--verbose"]
     if plugin:
         cmd += ["--plugin-dir", str(PLUGIN)]
+    started = time.time()
     proc = subprocess.run(cmd + [prompt], cwd=cwd, capture_output=True, text=True,
                           stdin=subprocess.DEVNULL, timeout=timeout)
-    agents, final = 0, {}
+    minutes = round((time.time() - started) / 60, 1)
+    # A session with background sub-agents emits several result events; the cost
+    # is cumulative, so keep the largest, and time the process by wall clock.
+    agents, final, cost = 0, {}, None
     for line in proc.stdout.splitlines():
         try:
             event = json.loads(line)
@@ -60,8 +65,10 @@ def claude(prompt, cwd, tools, plugin=False, timeout=2400):
                           if c.get("type") == "tool_use" and c.get("name") in ("Agent", "Task"))
         if event.get("type") == "result":
             final = event
-    return {"cost_usd": round(final.get("total_cost_usd") or 0, 2), "minutes": round((final.get("duration_ms") or 0) / 60000, 1),
-            "sub_agents": agents, "ok": final.get("subtype") == "success", "text": final.get("result") or ""}
+            if event.get("total_cost_usd"):
+                cost = max(cost or 0, event["total_cost_usd"])
+    return {"cost_usd": round(cost, 2) if cost else None, "minutes": minutes,
+            "sub_agents": agents, "text": final.get("result") or ""}
 
 
 def run_one(task, condition, work):
@@ -76,7 +83,7 @@ def run_one(task, condition, work):
     try:
         metrics = claude(prompt, cwd, TOOLS, plugin=mega)
     except subprocess.TimeoutExpired:
-        metrics = {"cost_usd": None, "minutes": None, "sub_agents": None, "ok": False, "text": "timeout"}
+        metrics = {"cost_usd": None, "minutes": None, "sub_agents": None, "text": "timeout"}
     out = RESULTS / task / condition
     out.mkdir(parents=True, exist_ok=True)
     deliverable = cwd / meta(task)["deliverable"]
@@ -179,6 +186,7 @@ def cmd_report(args):
              "| Task | Measure | Claude Code alone | With mega-cooking (tier S) |", "| --- | --- | --- | --- |"]
     cost = {c: 0.0 for c in CONDITIONS}
     mins = {c: 0.0 for c in CONDITIONS}
+    missing = False
     for task in tasks():
         m = {c: json.loads((RESULTS / task / c / "metrics.json").read_text()) for c in CONDITIONS}
         for c in CONDITIONS:
@@ -199,8 +207,12 @@ def cmd_report(args):
                     vals = [v[lab][k] for v in verdicts for lab, cond in v["labels"].items() if cond == c and lab in v for k in keys]
                     avg[c] = sum(vals) / len(vals) if vals else float("nan")
                 lines.append(f"| | {label} | {avg['baseline']:.2f} | {avg['mega']:.2f} |")
-        lines.append(f"| | cost / time / sub-agents | ${m['baseline']['cost_usd']} / {m['baseline']['minutes']} min / {m['baseline']['sub_agents']} | ${m['mega']['cost_usd']} / {m['mega']['minutes']} min / {m['mega']['sub_agents']} |")
+        cell = lambda x: f"{'$%.2f' % x['cost_usd'] if x['cost_usd'] else 'not recorded'} / {x['minutes']} min / {x['sub_agents']}"
+        lines.append(f"| | cost / time / sub-agents | {cell(m['baseline'])} | {cell(m['mega'])} |")
+        missing = missing or any(m[c]["cost_usd"] is None for c in CONDITIONS)
     lines.append(f"| **Total** | cost / time | ${cost['baseline']:.2f} / {mins['baseline']:.1f} min | ${cost['mega']:.2f} / {mins['mega']:.1f} min |")
+    if missing:
+        lines += ["", "Totals leave out the cost of any run marked \"not recorded\"."]
     (RESULTS / "RESULTS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
