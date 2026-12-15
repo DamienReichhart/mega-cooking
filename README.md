@@ -10,6 +10,8 @@ Asking an agent to "use lots of sub-agents and make it amazing" does not work. T
 - **Independent attack.** Critics and judges never review their own work, and each critic has one angle. One critic on every run looks only for generic content and filler.
 - **Evidence before the claim.** Verifiers check the real artifact: they run the tests, open the sources, render the page.
 
+Quality outranks originality throughout. Judges score on the criteria, the conventional answer wins when it is better, and originality only breaks ties.
+
 Sub-agents receive domain context through playbook skills, so a coding agent gets coding standards and a writing agent gets writing standards.
 
 ## Install

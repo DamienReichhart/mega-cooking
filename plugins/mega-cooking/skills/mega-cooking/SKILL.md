@@ -22,7 +22,15 @@ Three things make the difference, and the pipeline is built around them:
 2. **Independent attack.** Work is criticized and judged by agents that did not write it and that are told what to look for. Authors are bad judges of their own work.
 3. **Evidence before the claim.** Nothing is called done until an agent that did not build it has checked it against the real thing: the tests run, the sources opened, the page rendered, the text read as its audience would read it.
 
-Originality here means a better answer than the obvious one. It does not mean strangeness. If the obvious answer survives the attack and wins the judging, ship the obvious answer and say so.
+### Quality outranks originality
+
+The order of priority is fixed: quality first, originality second. Quality means the result is correct, serves the user's goal, and is finished. Originality is one way to reach a better result, and it counts only when it does.
+
+- When an original proposal and a conventional one are equally good, originality breaks the tie.
+- When the conventional proposal is better on the criteria, it wins, however familiar it is.
+- A novel idea that makes the result less correct, less usable or less finished is a defect.
+
+The different lenses exist to find better answers a single pass would miss. If the obvious answer survives the attack and wins the judging, ship the obvious answer and say so.
 
 ## Step 0: decide whether to cook
 
@@ -37,7 +45,7 @@ Do this yourself, before any sub-agent starts. Write down:
 
 - **The goal and what it serves.** What the user wants, who will use the result, and what it is for.
 - **What exceptional would look like.** Three to five concrete criteria a demanding expert would use. These become the judging rubric.
-- **The obvious answer.** One or two sentences describing what a competent single pass would produce. This is the baseline every proposal has to beat, and naming it is what lets critics detect work that only restates it.
+- **The obvious answer.** One or two sentences describing what a competent single pass would produce. This is the quality baseline: another proposal wins only by being better than it on the criteria, and being different from it earns nothing.
 - **Constraints.** What must not change, what the user ruled out, deadlines, stack, tone, length.
 - **Domains.** Which playbooks apply (see the table below). Many tasks span two.
 - **Tier.** See [references/tiers.md](references/tiers.md). Use the tier the user gave with `--tier`; otherwise pick by task size.

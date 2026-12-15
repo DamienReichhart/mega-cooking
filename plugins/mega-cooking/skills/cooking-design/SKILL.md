@@ -62,7 +62,7 @@ A proposal contains: the idea in a sentence, the type choices and scale, the pal
 3. Consistency of the system.
 4. Works for users, including accessibility and non-ideal states.
 5. Finish: details resolved.
-6. Distinct from the category default for a reason.
+6. Where it departs from the category default, the departure makes it better for users. This criterion decides between designs that are otherwise equal; it never outweighs the five above.
 
 ## For builders
 

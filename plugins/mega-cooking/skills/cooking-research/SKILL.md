@@ -65,7 +65,7 @@ In research the judge step is usually a synthesis: lines of inquiry are combined
 2. Evidence quality: primary, independent, checkable.
 3. Calibration: confidence matches support.
 4. Handles contradicting evidence.
-5. Finds something beyond the common account.
+5. Adds something true and relevant beyond the common account. This counts only after criteria 1 to 4 are met.
 6. Honest about gaps.
 
 Where lines of inquiry conflict, name the conflict and what evidence would settle it. Do not resolve it by picking the more confident-sounding side.

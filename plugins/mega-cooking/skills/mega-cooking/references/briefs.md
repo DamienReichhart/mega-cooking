@@ -46,6 +46,7 @@ Role: diverger.
 Your lens: <one lens from the playbook, with a sentence on what it means here>
 The obvious answer to this task is: <the baseline from framing>.
 <For most lenses:> Your proposal should beat that on the criteria below, through your lens.
+Being different from it is not enough; it has to be better.
 <For the control lens:> Your job is that obvious answer, done as well as it can be done.
 
 Criteria the proposal will be judged on:
@@ -108,6 +109,8 @@ Proposals: <labelled>
 Critiques: <labelled by angle>
 
 Weigh the critiques on their evidence. A critique may be wrong.
+Quality outranks originality: score on the criteria, and let originality decide
+only between proposals that are otherwise equal.
 
 Return:
 - A score table, proposals by criteria.
